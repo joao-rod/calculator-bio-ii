@@ -1,0 +1,130 @@
+# "Unimontes Lab" theme: editorial typography with crisp blue-tinted paper
+# backgrounds, soft slate cards, and pill buttons, in light and dark modes.
+
+[theme]
+font = "'Instrument Sans':https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap"
+headingFont = "'Fraunces':https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap"
+baseFontSize = 14
+baseFontWeight = 400
+codeFontSize = "13px"
+headingFontSizes = ["34px", "22px", "17px", "15px", "14px", "12px"]
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+metricValueFontSize = "1.85rem"
+metricValueFontWeight = 600
+baseRadius = "large"
+buttonRadius = "full"
+showWidgetBorder = true
+showSidebarBorder = false
+linkUnderline = false
+paddingTop = "1rem"
+paddingBottom = "3rem"
+
+[theme.sidebar]
+paddingTop = "1rem"
+paddingBottom = "1.5rem"
+
+[theme.light]
+primaryColor = "#004A8D"
+backgroundColor = "#F6F9FC"
+secondaryBackgroundColor = "#E8F0F8"
+codeBackgroundColor = "#E8F0F8"
+textColor = "#0F1B2D"
+linkColor = "#0059A8"
+borderColor = "#D0DFEE"
+codeTextColor = "#243B55"
+blueColor = "#0059A8"
+greenColor = "#15803D"
+yellowColor = "#B45309"
+orangeColor = "#D97706"
+redColor = "#BE123C"
+violetColor = "#6D28D9"
+grayColor = "#5A6D82"
+chartCategoricalColors = [
+    "#004A8D",
+    "#0D9488",
+    "#6366F1",
+    "#D97706",
+    "#BE123C",
+    "#0284C7",
+    "#16A34A",
+    "#7C3AED",
+]
+chartSequentialColors = [
+    "#EBF3FA",
+    "#D6E6F5",
+    "#B3D1EC",
+    "#85B5E0",
+    "#5496D1",
+    "#2A76BC",
+    "#0059A8",
+    "#004585",
+    "#003363",
+    "#002244",
+]
+dataframeBorderColor = "#D0DFEE"
+dataframeHeaderBackgroundColor = "#EBF2F9"
+dataframeHeaderTextColor = "#334E68"
+
+[theme.dark]
+primaryColor = "#3898EC"
+backgroundColor = "#0B121E"
+secondaryBackgroundColor = "#131F33"
+codeBackgroundColor = "#131F33"
+textColor = "#E6EEF8"
+linkColor = "#60A5FA"
+borderColor = "#223452"
+codeTextColor = "#CBD8E8"
+blueColor = "#3898EC"
+greenColor = "#34D399"
+yellowColor = "#FBBF24"
+orangeColor = "#FB923C"
+redColor = "#F87171"
+violetColor = "#A78BFA"
+grayColor = "#8396AD"
+chartCategoricalColors = [
+    "#3898EC",
+    "#2DD4BF",
+    "#818CF8",
+    "#FBBF24",
+    "#F472B6",
+    "#38BDF8",
+    "#4ADE80",
+    "#A78BFA",
+]
+chartSequentialColors = [
+    "#101D30",
+    "#152946",
+    "#1B375E",
+    "#224678",
+    "#295794",
+    "#326AB3",
+    "#3B82F6",
+    "#60A5FA",
+    "#93C5FD",
+    "#DBEAFE",
+]
+dataframeBorderColor = "#223452"
+dataframeHeaderBackgroundColor = "#101A2B"
+dataframeHeaderTextColor = "#9FB3C8"
+
+[theme.light.sidebar]
+backgroundColor = "#EDF3F9"
+secondaryBackgroundColor = "#DFE9F4"
+codeBackgroundColor = "#DFE9F4"
+textColor = "#0F1B2D"
+borderColor = "#C7D8EA"
+primaryColor = "#004A8D"
+linkColor = "#0059A8"
+
+[theme.dark.sidebar]
+backgroundColor = "#0E1726"
+secondaryBackgroundColor = "#17253B"
+codeBackgroundColor = "#17253B"
+textColor = "#E6EEF8"
+borderColor = "#223452"
+primaryColor = "#3898EC"
+linkColor = "#60A5FA"
+
+[global]
+disableWidgetStateDuplicationWarning = true
