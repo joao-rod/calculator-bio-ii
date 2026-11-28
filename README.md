@@ -1,9 +1,9 @@
 # Calculadora de Predição de Massa Corporal — Regressão Linear Múltipla
 
-![SPSS](https://img.shields.io/badge/SPSS-054ADA?style=for-the-badge&logo=ibm&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+[![SPSS](https://img.shields.io/badge/SPSS-054ADA?style=for-the-badge&logo=ibm&logoColor=white)](https://www.ibm.com/products/spss-statistics)
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
 
 Aplicação interativa desenvolvida como parte do seminário da disciplina de **Bioestatística II**, com o objetivo de demonstrar a aplicação de um modelo de **Regressão Linear Múltipla** na estimativa da massa corporal (kg), utilizando variáveis antropométricas, clínicas, bioquímicas e comportamentais.
 
@@ -77,9 +77,9 @@ streamlit run app.py
 ---
 
 <p align="center">
-  <img src="assets/logo-ppgcs.png" alt="PPGCS" height="65">
+  <img src="static/logo-ppgcs.png" alt="PPGCS" height="65">
   &nbsp;&nbsp;&nbsp;
-  <img src="assets/logo-unimontes.png" alt="Unimontes" height="65">
+  <img src="static/logo-unimontes.png" alt="Unimontes" height="65">
 </p>
 
 <p align="center">
