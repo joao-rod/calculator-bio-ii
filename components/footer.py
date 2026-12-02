@@ -16,7 +16,7 @@ def render_footer():
 		width=100,
 		link="https://www.ppgcs.unimontes.br/index.php/pt/",
 	)
-	
+
 	col2.container(horizontal_alignment="left").image(
 		image=STATIC_DIR / "logo-unimontes.png",
 		width=120,

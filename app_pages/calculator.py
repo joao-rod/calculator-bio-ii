@@ -1,5 +1,5 @@
+import pandas as pd
 import streamlit as st
-from pandas.core.frame import DataFrame
 
 import calculator.graphics as graph
 from calculator import (
@@ -12,7 +12,7 @@ from calculator import (
 )
 from components.footer import render_footer
 
-df: DataFrame = load_data()
+df: pd.DataFrame = load_data()
 
 st.title(body="Calculadora de Massa Corporal", icon=":material/calculate:")
 st.space()
@@ -42,31 +42,31 @@ st.divider()
 
 st.subheader(body="Simulação de Novo Caso")
 stats = get_stats()
-est, cc, ct, real_y, real_y_checkbox = inputs(stats)
+stature, cc, ct, y_obs, has_y_obs = inputs(stats)
 st.space()
 
-y_hat = predict(est, cc, ct)
-ip_inf = y_hat - 1.96 * DEFAULT_ERROR
-ip_sup = y_hat + 1.96 * DEFAULT_ERROR
-imc_pred = y_hat / (est**2)
+y_pred = predict(stature, cc, ct)
+pi_lower = y_pred - 1.96 * DEFAULT_ERROR
+pi_upper = y_pred + 1.96 * DEFAULT_ERROR
+bmi_pred = y_pred / (stature**2)
 
 r1, r2, r3, r4 = st.columns(4)
 r1.metric(
-	"Massa Corporal Predita (Ŷ)", f"{y_hat:.2f} kg", icon=":material/target_check:"
+	"Massa Corporal Predita (Ŷ)", f"{y_pred:.2f} kg", icon=":material/target_check:"
 )
 r2.metric(
 	"Intervalo de Predição (95%)",
-	f"[{ip_inf:.1f} ; {ip_sup:.1f}] kg",
+	f"[{pi_lower:.1f} ; {pi_upper:.1f}] kg",
 	icon=":material/align_justify_space_around:",
 )
-r3.metric("IMC Estimado", f"{imc_pred:.1f} kg/m²", icon=":material/weight:")
+r3.metric("IMC Estimado", f"{bmi_pred:.1f} kg/m²", icon=":material/weight:")
 
-if real_y_checkbox:
-	residue = real_y - y_hat
-	z_res = residue / DEFAULT_ERROR
+if has_y_obs and y_obs is not None:
+	residual = y_obs - y_pred
+	z_res = residual / DEFAULT_ERROR
 	r4.metric(
 		"Resíduo (Y - Ŷ)",
-		f"{residue:+.2f} kg",
+		f"{residual:+.2f} kg",
 		delta=f"Z = {z_res:+.2f} DP",
 		delta_color="normal",
 		icon=":material/scatter_plot:",
@@ -76,7 +76,6 @@ else:
 		"Margem de Erro (±1 s)", f"± {DEFAULT_ERROR:.2f} kg", icon=":material/margin:"
 	)
 
-graph.plot_obs_pred(df, y_hat, real_y, real_y_checkbox, ip_inf, ip_sup)
-
+graph.plot_obs_pred(df, y_pred, y_obs, has_y_obs, pi_lower, pi_upper)
 
 render_footer()

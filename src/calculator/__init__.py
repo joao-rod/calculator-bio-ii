@@ -1,3 +1,5 @@
+from typing import Any
+
 import pandas as pd
 import pyreadstat
 import streamlit as st
@@ -15,7 +17,7 @@ COLUMNS: list[str] = [
 ]
 
 COEFS: dict[str, float] = {
-	"Estatura": 100.479,
+	"stature": 100.479,
 	"CC": 0.855,
 	"CT": -0.039,
 }
@@ -23,20 +25,18 @@ COEFS: dict[str, float] = {
 
 @st.cache_data
 def load_dataset(path: str) -> pd.DataFrame:
-	df_aux, meta = pyreadstat.read_sav(path)
+	df_aux, _ = pyreadstat.read_sav(path)
 	outliers_idx = [i for i in [10, 43, 232, 235] if i in df_aux.index]  # ty: ignore[missing-union-attribute]
-	df = df_aux.drop(index=outliers_idx).copy()  # ty: ignore[missing-union-attribute]
-
-	return df
+	return df_aux.drop(index=outliers_idx).copy()  # ty: ignore[missing-union-attribute]
 
 
 def load_data() -> pd.DataFrame:
 	return load_dataset(DATA_PATH)
 
 
-def get_stats() -> dict:
+def get_stats() -> dict[str, dict[str, float]]:
 	df = load_data()
-	stats = {}
+	stats: dict[str, dict[str, float]] = {}
 
 	for key in COLUMNS:
 		s = df[key].dropna()
@@ -49,52 +49,57 @@ def get_stats() -> dict:
 	return stats
 
 
-def sample_case() -> dict:
+def sample_case() -> dict[str, float]:
 	df = load_data()[COLUMNS].dropna()
 	row = df.sample(n=1).iloc[0]
-	est = float(row["ESTATURA"] / 100 if row["ESTATURA"] > 3 else row["ESTATURA"])
+	raw_stature = float(row["ESTATURA"])
+	stature = raw_stature / 100 if raw_stature > 3 else raw_stature
 	return {
-		"est": round(est, 2),
+		"stature": round(stature, 2),
 		"cc": round(float(row["CC"]), 1),
 		"ct": round(float(row["CT"]), 1),
-		"massa": round(float(row["MASSA"]), 1),
+		"mass": round(float(row["MASSA"]), 1),
 	}
 
 
-def inputs(stats):
-	defaults = {
-		"in_est": round(stats["ESTATURA"]["mean"], 2),
+def inputs(
+	stats: dict[str, dict[str, float]],
+) -> tuple[float, float, float, float | None, bool]:
+	defaults: dict[str, Any] = {
+		"in_stature": round(stats["ESTATURA"]["mean"], 2),
 		"in_cc": round(stats["CC"]["mean"], 1),
 		"in_ct": round(stats["CT"]["mean"], 1),
-		"in_y_real": round(stats["MASSA"]["mean"], 1),
-		"in_toggle_real": False,
+		"in_y_obs": round(stats["MASSA"]["mean"], 1),
+		"in_toggle_obs": False,
 	}
 
 	for k, v in defaults.items():
 		if k not in st.session_state:
 			st.session_state[k] = v
 
-	def on_sortear_caso():
-		caso = sample_case()
-		st.session_state["in_est"] = caso["est"]
-		st.session_state["in_cc"] = caso["cc"]
-		st.session_state["in_ct"] = caso["ct"]
-		st.session_state["in_y_real"] = caso["massa"]
-		st.session_state["in_toggle_real"] = True
+	def on_sample_case() -> None:
+		case = sample_case()
+		st.session_state["in_stature"] = case["stature"]
+		st.session_state["in_cc"] = case["cc"]
+		st.session_state["in_ct"] = case["ct"]
+		st.session_state["in_y_obs"] = case["mass"]
+		st.session_state["in_toggle_obs"] = True
 
-	st.button(
-		"Sortear caso da base", icon=":material/casino:", on_click=on_sortear_caso
+	btn_col, toggle_col, _ = st.columns([2, 2, 4])
+	btn_col.button(
+		"Sortear caso da base", icon=":material/casino:", on_click=on_sample_case
 	)
-	c1, c2, c3, c4 = st.columns(4)
-	ctrl1, ctrl2, _ = st.columns([2, 2, 4])
+	has_y_obs = toggle_col.toggle("Comparar com Y real", key="in_toggle_obs")
 
-	est = c1.number_input(
+	c1, c2, c3, c4 = st.columns(4)
+
+	stature = c1.number_input(
 		"Estatura (m)",
 		min_value=stats["ESTATURA"]["min"],
 		max_value=stats["ESTATURA"]["max"],
 		step=0.01,
 		format="%.2f",
-		key="in_est",
+		key="in_stature",
 	)
 	cc = c2.number_input(
 		"Cintura (cm)",
@@ -113,23 +118,21 @@ def inputs(stats):
 		key="in_ct",
 	)
 
-	real_y_checkbox = ctrl1.toggle("Comparar com Y real", key="in_toggle_real")
-
-	y_real = (
+	y_obs = (
 		c4.number_input(
 			"Massa real (kg)",
 			min_value=stats["MASSA"]["min"],
 			max_value=stats["MASSA"]["max"],
 			step=0.5,
 			format="%.1f",
-			key="in_y_real",
+			key="in_y_obs",
 		)
-		if real_y_checkbox
+		if has_y_obs
 		else None
 	)
 
-	return (est, cc, ct, y_real, real_y_checkbox)
+	return (stature, cc, ct, y_obs, has_y_obs)
 
 
 def predict(stature: float, cc: float, ct: float) -> float:
-	return INTERCEPT + COEFS["Estatura"] * stature + COEFS["CC"] * cc + COEFS["CT"] * ct
+	return INTERCEPT + COEFS["stature"] * stature + COEFS["CC"] * cc + COEFS["CT"] * ct

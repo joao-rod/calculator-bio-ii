@@ -10,24 +10,32 @@ from calculator import (
 )
 
 
-def plot_obs_pred(df: pd.DataFrame, y_hat, y_real, tem_y_real, ip_inf, ip_sup) -> None:
+def plot_obs_pred(
+	df: pd.DataFrame,
+	y_pred: float,
+	y_obs: float | None,
+	has_y_obs: bool,
+	pi_lower: float,
+	pi_upper: float,
+) -> None:
 	fig = go.Figure()
 
 	data = df[COLUMNS].dropna().copy()
 
-	data["y_hat"] = predict(
+	data["y_pred"] = predict(
 		data[COLUMNS[1]],
 		data[COLUMNS[2]],
 		data[COLUMNS[3]],
 	)
 
-	data["residue"] = data[COLUMNS[0]] - data["y_hat"]
-	data["z_res"] = data["residue"] / DEFAULT_ERROR
+	data["residual"] = data[COLUMNS[0]] - data["y_pred"]
+	data["z_res"] = data["residual"] / DEFAULT_ERROR
 
-	seg_x, seg_y = [], []
-	for yh, yr in zip(data["y_hat"], data[COLUMNS[0]]):
-		seg_x.extend([yh, yh, None])
-		seg_y.extend([yh, yr, None])
+	seg_x: list[float | None] = []
+	seg_y: list[float | None] = []
+	for yp, yo in zip(data["y_pred"], data[COLUMNS[0]]):
+		seg_x.extend([yp, yp, None])
+		seg_y.extend([yp, yo, None])
 
 	fig.add_trace(
 		go.Scatter(
@@ -42,7 +50,7 @@ def plot_obs_pred(df: pd.DataFrame, y_hat, y_real, tem_y_real, ip_inf, ip_sup) -
 
 	fig.add_trace(
 		go.Scatter(
-			x=data["y_hat"],
+			x=data["y_pred"],
 			y=data[COLUMNS[0]],
 			mode="markers",
 			name=f"Indivíduos da amostra (N={len(data)})",
@@ -54,44 +62,44 @@ def plot_obs_pred(df: pd.DataFrame, y_hat, y_real, tem_y_real, ip_inf, ip_sup) -
 				cmax=3,
 				line=dict(width=0.5, color="black"),
 			),
-			customdata=np.c_[data["residue"], data["z_res"]],
+			customdata=np.c_[data["residual"], data["z_res"]],
 			hovertemplate=(
 				"Predito (Ŷ): %{x:.2f} kg<br>"
 				"Observado (Y): %{y:.2f} kg<br>"
-				"""
-				Resíduo: %{customdata[0]:+.2f} kg (Z=%{customdata[1]:+.2f})
-				<extra></extra>
-				"""
+				"Resíduo: %{customdata[0]:+.2f} kg (Z=%{customdata[1]:+.2f})"
+				"<extra></extra>"
 			),
 		)
 	)
-	lim_min = min(data["y_hat"].min(), data[COLUMNS[0]].min(), y_hat) - 5
-	lim_max = max(data["y_hat"].max(), data[COLUMNS[0]].max(), y_hat) + 5
+
+	min_lim = min(data["y_pred"].min(), data[COLUMNS[0]].min(), y_pred) - 5
+	max_lim = max(data["y_pred"].max(), data[COLUMNS[0]].max(), y_pred) + 5
 
 	fig.add_trace(
 		go.Scatter(
-			x=[lim_min, lim_max],
-			y=[lim_min, lim_max],
+			x=[min_lim, max_lim],
+			y=[min_lim, max_lim],
 			mode="lines",
 			line=dict(color="royalblue", width=2.5),
-			name="Reta de Predição (Y = Ŷ)",
+			name="Linha de identidade (Y = Ŷ)",
 		)
 	)
 
 	fig.add_trace(
 		go.Scatter(
-			x=[y_hat, y_hat],
-			y=[ip_inf, ip_sup],
+			x=[y_pred, y_pred],
+			y=[pi_lower, pi_upper],
 			mode="lines",
 			line=dict(color="orange", width=3, dash="dot"),
-			name="Intervalo de Predição 95% (Novo)",
+			name="Intervalo de predição (95%)",
+			hovertemplate="IP 95%: [%{y:.1f} kg]<extra></extra>",
 		)
 	)
 
 	fig.add_trace(
 		go.Scatter(
-			x=[y_hat],
-			y=[y_hat],
+			x=[y_pred],
+			y=[y_pred],
 			mode="markers",
 			marker=dict(
 				symbol="circle-dot",
@@ -99,24 +107,26 @@ def plot_obs_pred(df: pd.DataFrame, y_hat, y_real, tem_y_real, ip_inf, ip_sup) -
 				color="orange",
 				line=dict(width=1, color="black"),
 			),
-			name=f"Predito Novo ({y_hat:.1f} kg)",
+			name=f"Simulação — Predito ({y_pred:.1f} kg)",
+			hovertemplate="Massa predita (Ŷ): %{y:.2f} kg<extra></extra>",
 		)
 	)
 
-	if tem_y_real:
+	if has_y_obs and y_obs is not None:
 		fig.add_trace(
 			go.Scatter(
-				x=[y_hat, y_hat],
-				y=[y_hat, y_real],
+				x=[y_pred, y_pred],
+				y=[y_pred, y_obs],
 				mode="lines",
 				line=dict(color="crimson", width=3),
-				name=f"Resíduo Novo ({y_real - y_hat:+.1f} kg)",
+				name=f"Simulação — Resíduo ({y_obs - y_pred:+.1f} kg)",
+				hoverinfo="skip",
 			)
 		)
 		fig.add_trace(
 			go.Scatter(
-				x=[y_hat],
-				y=[y_real],
+				x=[y_pred],
+				y=[y_obs],
 				mode="markers",
 				marker=dict(
 					symbol="diamond",
@@ -124,7 +134,8 @@ def plot_obs_pred(df: pd.DataFrame, y_hat, y_real, tem_y_real, ip_inf, ip_sup) -
 					color="crimson",
 					line=dict(width=1, color="black"),
 				),
-				name=f"Observado Novo ({y_real:.1f} kg)",
+				name=f"Simulação — Real ({y_obs:.1f} kg)",
+				hovertemplate="Massa real (Y): %{y:.2f} kg<extra></extra>",
 			)
 		)
 
