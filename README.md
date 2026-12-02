@@ -1,9 +1,9 @@
 # Calculadora de Predição de Massa Corporal — Regressão Linear Múltipla
 
-[![SPSS](https://img.shields.io/badge/SPSS-054ADA?style=for-the-badge&logo=ibm&logoColor=white)](https://www.ibm.com/products/spss-statistics)
-[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![SPSS](https://img.shields.io/badge/SPSS-054ADA?logo=ibm&logoColor=white)](https://www.ibm.com/products/spss-statistics)
+[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 
 Aplicação interativa desenvolvida como parte do seminário da disciplina de **Bioestatística II**, com o objetivo de demonstrar a aplicação de um modelo de **Regressão Linear Múltipla** na estimativa da massa corporal (kg), utilizando variáveis antropométricas, clínicas, bioquímicas e comportamentais.
 
@@ -11,23 +11,21 @@ Aplicação interativa desenvolvida como parte do seminário da disciplina de **
 
 ## Resumo do Projeto
 
-O estudo utilizou uma base de dados inicialmente composta por **462 indivíduos** (`data/massa_corp.sav`), submetida a análises no **IBM SPSS**, incluindo seleção de variáveis, avaliação dos pressupostos da regressão linear e diagnóstico de observações influentes.
+O estudo utilizou uma base de dados inicialmente composta por **462 indivíduos** (`data/massa_corp.sav`), submetida a análises no **IBM SPSS**, incluindo seleção sequencial de variáveis, avaliação dos pressupostos da regressão linear e diagnóstico de observações influentes.
 
-Após os procedimentos de análise e a exclusão de casos influentes, o modelo final foi ajustado com **457 observações**, apresentando os seguintes resultados:
+Após a exclusão de quatro observações discrepantes e a seleção final dos preditores estatisticamente significativos ($p < 0{,}005$), o modelo final foi ajustado com **458 observações**, apresentando os seguintes resultados:
 
-- **R² ajustado:** 0,738;
-- **Estatística F:** 257,277;
-- **Erro padrão da estimativa:** 9,90 kg.
+- **R² ajustado:** 0,734;
+- **Estatística F:** 422,133 ($p < 0{,}001$);
+- **Erro padrão da estimativa:** 9,95 kg.
 
 ### Variáveis preditoras
 
-O modelo final foi composto por cinco variáveis:
+O modelo final consolidou-se com três preditores significativos:
 
-- **Estatura** (cm);
-- **Perímetro da cintura** (cm);
-- **Colesterol total** (mg/dL);
-- **Nível de atividade física** (classificação IPAQ);
-- **Pressão Arterial Sistólica — PAS** (mmHg).
+- **Estatura** (m);
+- **Circunferência da cintura** (cm);
+- **Colesterol total** (mg/dL).
 
 ## Funcionalidades da Aplicação
 
@@ -47,7 +45,7 @@ O modelo final foi composto por cinco variáveis:
 
 ## Como Executar Localmente
 
-**Pré-requisito:** ter o [`uv`](https://docs.astral.sh/uv/) (https://docs.astral.sh/uv/) instalado.
+**Pré-requisito:** ter o [`uv`](https://docs.astral.sh/uv/) instalado.
 
 **1. Clone o repositório:**
 
@@ -71,7 +69,7 @@ source .venv/bin/activate
 **4. Execute a aplicação:**
 
 ```bash
-streamlit run app.py
+streamlit run
 ```
 
 ---

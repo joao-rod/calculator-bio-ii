@@ -37,7 +37,7 @@ page: Page = st.navigation(
 		),
 		st.Page(
 			page="app_pages/about.py",
-			title="About",
+			title="Sobre",
 			icon=":material/info:",
 		),
 	],
